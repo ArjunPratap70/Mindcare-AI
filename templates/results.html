@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Your Result — MindCare AI{% endblock %}
+{% block content %}
+<section class="page narrow">
+  <p class="eyebrow">Your check-in result</p>
+  <h1>{{ level }} current distress</h1>
+  <div class="score">{{ percent }}%</div>
+  <div class="progress"><div style="width:{{ percent }}%"></div></div>
+  <p class="lead">{{ advice }}</p>
+  <div class="notice">
+    <strong>Important:</strong> This screening is not a medical diagnosis. If you are struggling,
+    symptoms persist, or you feel unsafe, seek support from a qualified professional or trusted person.
+  </div>
+  <a class="btn" href="/dashboard/">Open dashboard</a>
+  <a class="btn secondary" href="/assessment/">Retake</a>
+</section>
+{% endblock %}

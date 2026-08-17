@@ -1,0 +1,1212 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard — MindCare AI{% endblock %}
+
+{% block content %}
+
+<section class="page">
+
+    <!-- HEADER -->
+    <div class="dashboard-header">
+        <p class="eyebrow">Personal Dashboard</p>
+
+        <h1>Your Wellness Space</h1>
+
+        <p class="lead">
+            Track your mood, understand your patterns and reflect on your wellbeing.
+        </p>
+    </div>
+
+
+    <!-- QUICK CARDS -->
+    <section class="grid three">
+
+        <article class="card dashboard-card">
+            <div class="icon">🧠</div>
+
+            <h3>Assessment</h3>
+
+            <p>
+                Check in with yourself using the wellness questionnaire.
+            </p>
+
+            <a href="/assessment/">
+                Take Assessment →
+            </a>
+        </article>
+
+
+        <article class="card dashboard-card">
+            <div class="icon">🙂</div>
+
+            <h3>Mood Tracking</h3>
+
+            <p>
+                {{ moods|length }} recent mood entries are available.
+            </p>
+
+            <a href="/mood/">
+                Track Mood →
+            </a>
+        </article>
+
+
+        <article class="card dashboard-card">
+            <div class="icon">✍️</div>
+
+            <h3>Journal</h3>
+
+            <p>
+                {{ journals|length }} recent journal entries.
+            </p>
+
+            <a href="/journal/">
+                Open Journal →
+            </a>
+        </article>
+
+    </section>
+
+
+    <!-- CHART SECTION -->
+    <section class="dashboard-charts">
+
+        <!-- MOOD TREND -->
+        <article class="card chart-card">
+
+            <div class="chart-header">
+
+                <div>
+                    <p class="eyebrow">Mood Trend</p>
+
+                    <h2>
+                        Your Mood Over Time
+                    </h2>
+                </div>
+
+                <span class="chart-badge">
+                    Last 14 Entries
+                </span>
+
+            </div>
+
+
+            {% if mood_chart %}
+
+            <div class="chart-container">
+                <canvas
+                    id="moodTrendChart">
+                </canvas>
+            </div>
+
+            {% else %}
+
+            <div class="empty-chart">
+
+                <div class="empty-icon">
+                    📈
+                </div>
+
+                <h3>
+                    No mood data yet
+                </h3>
+
+                <p>
+                    Add a few mood check-ins and your graph will appear here.
+                </p>
+
+                <a
+                    class="btn"
+                    href="/mood/">
+                    Add Mood
+                </a>
+
+            </div>
+
+            {% endif %}
+
+        </article>
+
+
+        <!-- MOOD DISTRIBUTION -->
+        <article class="card chart-card">
+
+            <div class="chart-header">
+
+                <div>
+                    <p class="eyebrow">
+                        Mood Distribution
+                    </p>
+
+                    <h2>
+                        Your Mood Entries
+                    </h2>
+                </div>
+
+            </div>
+
+
+            {% if mood_chart %}
+
+            <div class="chart-container distribution">
+                <canvas
+                    id="moodDistributionChart">
+                </canvas>
+            </div>
+
+            {% else %}
+
+            <div class="empty-chart">
+
+                <div class="empty-icon">
+                    🙂
+                </div>
+
+                <h3>
+                    No data yet
+                </h3>
+
+                <p>
+                    Your mood distribution will appear after your first check-in.
+                </p>
+
+            </div>
+
+            {% endif %}
+
+        </article>
+
+    </section>
+
+
+    <!-- AI INSIGHT -->
+    <section class="card insight-card">
+
+        <div>
+
+            <p class="eyebrow">
+                Smart Insight
+            </p>
+
+            <h2 id="moodInsightTitle">
+                Your Mood Insight
+            </h2>
+
+            <p
+                id="moodInsightText"
+                class="muted">
+
+                Add mood entries to generate a simple trend insight.
+            </p>
+
+        </div>
+
+
+        <div class="insight-icon">
+            ✨
+        </div>
+
+    </section>
+
+
+    <!-- RECENT MOOD -->
+    <section class="card dashboard-section">
+
+        <div class="section-title">
+
+            <div>
+                <p class="eyebrow">
+                    Recent Activity
+                </p>
+
+                <h2>
+                    Recent Mood Check-ins
+                </h2>
+            </div>
+
+            <a href="/mood/">
+                View All →
+            </a>
+
+        </div>
+
+
+        {% if moods %}
+
+        <div class="list">
+
+            {% for item in moods %}
+
+            <div class="mood-row">
+
+                <strong>
+                    {{ item.get_value_display }}
+                </strong>
+
+                <span>
+                    {{ item.created_at|date:"d M Y, H:i" }}
+                </span>
+
+                {% if item.note %}
+
+                <small>
+                    {{ item.note }}
+                </small>
+
+                {% endif %}
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <p class="muted">
+            No mood entries yet.
+        </p>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- JOURNAL -->
+    <section class="card dashboard-section">
+
+        <div class="section-title">
+
+            <div>
+
+                <p class="eyebrow">
+                    Reflection
+                </p>
+
+                <h2>
+                    Recent Journal Entries
+                </h2>
+
+            </div>
+
+            <a href="/journal/">
+                Open Journal →
+            </a>
+
+        </div>
+
+
+        {% if journals %}
+
+            {% for entry in journals %}
+
+            <div class="journal-summary">
+
+                <strong>
+                    {{ entry.title|default:"Untitled Entry" }}
+                </strong>
+
+                <span>
+                    {{ entry.created_at|date:"d M Y, H:i" }}
+                </span>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p class="muted">
+                No journal entries yet.
+            </p>
+
+        {% endif %}
+
+    </section>
+
+</section>
+
+
+<!-- DJANGO DATA → JAVASCRIPT -->
+{% if mood_chart %}
+
+{{ mood_chart|json_script:"mood-chart-data" }}
+
+{{ mood_distribution|json_script:"mood-distribution-data" }}
+
+
+<script>
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+        const moodData =
+            JSON.parse(
+                document
+                    .getElementById("mood-chart-data")
+                    .textContent
+            );
+
+
+        const distribution =
+            JSON.parse(
+                document
+                    .getElementById("mood-distribution-data")
+                    .textContent
+            );
+
+
+        const trendCanvas =
+            document.getElementById(
+                "moodTrendChart"
+            );
+
+
+        const distributionCanvas =
+            document.getElementById(
+                "moodDistributionChart"
+            );
+
+
+        /*
+        ==========================================
+        MOOD TREND GRAPH
+        ==========================================
+        */
+
+        function drawMoodTrend(canvas, data) {
+
+            const ctx =
+                canvas.getContext("2d");
+
+
+            const width =
+                canvas.parentElement.clientWidth;
+
+
+            const height = 330;
+
+
+            const ratio =
+                window.devicePixelRatio || 1;
+
+
+            canvas.width =
+                width * ratio;
+
+
+            canvas.height =
+                height * ratio;
+
+
+            canvas.style.width =
+                width + "px";
+
+
+            canvas.style.height =
+                height + "px";
+
+
+            ctx.scale(
+                ratio,
+                ratio
+            );
+
+
+            const padding = {
+
+                top: 30,
+
+                right: 30,
+
+                bottom: 55,
+
+                left: 60
+
+            };
+
+
+            const chartWidth =
+                width -
+                padding.left -
+                padding.right;
+
+
+            const chartHeight =
+                height -
+                padding.top -
+                padding.bottom;
+
+
+            const minValue = -2;
+
+            const maxValue = 2;
+
+
+            ctx.clearRect(
+                0,
+                0,
+                width,
+                height
+            );
+
+
+            /*
+            GRID
+            */
+
+            ctx.font =
+                "12px system-ui";
+
+
+            ctx.fillStyle =
+                "#6b7586";
+
+
+            ctx.strokeStyle =
+                "#e8ecf2";
+
+
+            const moodLabels = {
+
+                "-2": "Very Low",
+
+                "-1": "Low",
+
+                "0": "Okay",
+
+                "1": "Good",
+
+                "2": "Great"
+
+            };
+
+
+            for (
+                let value = -2;
+                value <= 2;
+                value++
+            ) {
+
+                const y =
+                    padding.top +
+                    (
+                        (maxValue - value) /
+                        (maxValue - minValue)
+                    ) *
+                    chartHeight;
+
+
+                ctx.beginPath();
+
+                ctx.moveTo(
+                    padding.left,
+                    y
+                );
+
+                ctx.lineTo(
+                    width - padding.right,
+                    y
+                );
+
+                ctx.stroke();
+
+
+                ctx.fillText(
+                    moodLabels[value],
+                    5,
+                    y + 4
+                );
+
+            }
+
+
+            /*
+            POINTS
+            */
+
+            const points =
+                data.map(
+                    function (
+                        item,
+                        index
+                    ) {
+
+                        const x =
+                            padding.left +
+                            (
+                                data.length === 1
+                                ? chartWidth / 2
+                                : (
+                                    index /
+                                    (data.length - 1)
+                                ) *
+                                chartWidth
+                            );
+
+
+                        const y =
+                            padding.top +
+                            (
+                                (maxValue - item.value) /
+                                (maxValue - minValue)
+                            ) *
+                            chartHeight;
+
+
+                        return {
+
+                            x: x,
+
+                            y: y,
+
+                            label: item.date
+
+                        };
+
+                    }
+                );
+
+
+            /*
+            AREA UNDER GRAPH
+            */
+
+            if (
+                points.length > 1
+            ) {
+
+                ctx.beginPath();
+
+
+                points.forEach(
+                    function (
+                        point,
+                        index
+                    ) {
+
+                        if (
+                            index === 0
+                        ) {
+
+                            ctx.moveTo(
+                                point.x,
+                                point.y
+                            );
+
+                        } else {
+
+                            ctx.lineTo(
+                                point.x,
+                                point.y
+                            );
+
+                        }
+
+                    }
+                );
+
+
+                ctx.lineTo(
+                    points[points.length - 1].x,
+                    padding.top + chartHeight
+                );
+
+
+                ctx.lineTo(
+                    points[0].x,
+                    padding.top + chartHeight
+                );
+
+
+                ctx.closePath();
+
+
+                ctx.fillStyle =
+                    "rgba(91,108,255,0.10)";
+
+
+                ctx.fill();
+
+            }
+
+
+            /*
+            GRAPH LINE
+            */
+
+            if (
+                points.length > 1
+            ) {
+
+                ctx.beginPath();
+
+
+                points.forEach(
+                    function (
+                        point,
+                        index
+                    ) {
+
+                        if (
+                            index === 0
+                        ) {
+
+                            ctx.moveTo(
+                                point.x,
+                                point.y
+                            );
+
+                        } else {
+
+                            ctx.lineTo(
+                                point.x,
+                                point.y
+                            );
+
+                        }
+
+                    }
+                );
+
+
+                ctx.strokeStyle =
+                    "#5b6cff";
+
+
+                ctx.lineWidth = 3;
+
+
+                ctx.stroke();
+
+            }
+
+
+            /*
+            DATA POINTS
+            */
+
+            points.forEach(
+                function (
+                    point,
+                    index
+                ) {
+
+                    ctx.beginPath();
+
+
+                    ctx.arc(
+                        point.x,
+                        point.y,
+                        6,
+                        0,
+                        Math.PI * 2
+                    );
+
+
+                    ctx.fillStyle =
+                        "#5b6cff";
+
+
+                    ctx.fill();
+
+
+                    ctx.strokeStyle =
+                        "#ffffff";
+
+
+                    ctx.lineWidth = 2;
+
+
+                    ctx.stroke();
+
+
+                    /*
+                    DATE
+                    */
+
+                    if (
+                        data.length <= 8 ||
+                        index === 0 ||
+                        index === data.length - 1
+                    ) {
+
+                        ctx.fillStyle =
+                            "#6b7586";
+
+
+                        ctx.font =
+                            "11px system-ui";
+
+
+                        ctx.textAlign =
+                            "center";
+
+
+                        ctx.fillText(
+                            point.label,
+                            point.x,
+                            height - 15
+                        );
+
+                    }
+
+                }
+            );
+
+        }
+
+
+        /*
+        ==========================================
+        MOOD DISTRIBUTION GRAPH
+        ==========================================
+        */
+
+        function drawDistribution(
+            canvas,
+            data
+        ) {
+
+            const ctx =
+                canvas.getContext("2d");
+
+
+            const width =
+                canvas.parentElement.clientWidth;
+
+
+            const height = 300;
+
+
+            const ratio =
+                window.devicePixelRatio || 1;
+
+
+            canvas.width =
+                width * ratio;
+
+
+            canvas.height =
+                height * ratio;
+
+
+            canvas.style.width =
+                width + "px";
+
+
+            canvas.style.height =
+                height + "px";
+
+
+            ctx.scale(
+                ratio,
+                ratio
+            );
+
+
+            const labels = [
+
+                "Very Low",
+
+                "Low",
+
+                "Okay",
+
+                "Good",
+
+                "Great"
+
+            ];
+
+
+            const values =
+                labels.map(
+                    function (label) {
+
+                        return Number(
+                            data[label] || 0
+                        );
+
+                    }
+                );
+
+
+            const maxValue =
+                Math.max(
+                    ...values,
+                    1
+                );
+
+
+            const padding = {
+
+                top: 25,
+
+                right: 20,
+
+                bottom: 60,
+
+                left: 35
+
+            };
+
+
+            const chartWidth =
+                width -
+                padding.left -
+                padding.right;
+
+
+            const chartHeight =
+                height -
+                padding.top -
+                padding.bottom;
+
+
+            const gap = 12;
+
+
+            const barWidth =
+                (
+                    chartWidth -
+                    gap * 4
+                ) / 5;
+
+
+            ctx.clearRect(
+                0,
+                0,
+                width,
+                height
+            );
+
+
+            /*
+            GRID
+            */
+
+            ctx.strokeStyle =
+                "#e8ecf2";
+
+
+            ctx.fillStyle =
+                "#6b7586";
+
+
+            ctx.font =
+                "11px system-ui";
+
+
+            for (
+                let i = 0;
+                i <= maxValue;
+                i++
+            ) {
+
+                const y =
+                    padding.top +
+                    chartHeight -
+                    (
+                        i /
+                        maxValue
+                    ) *
+                    chartHeight;
+
+
+                ctx.beginPath();
+
+
+                ctx.moveTo(
+                    padding.left,
+                    y
+                );
+
+
+                ctx.lineTo(
+                    width - padding.right,
+                    y
+                );
+
+
+                ctx.stroke();
+
+
+                ctx.fillText(
+                    i,
+                    12,
+                    y + 4
+                );
+
+            }
+
+
+            /*
+            BARS
+            */
+
+            values.forEach(
+                function (
+                    value,
+                    index
+                ) {
+
+                    const x =
+                        padding.left +
+                        index *
+                        (
+                            barWidth +
+                            gap
+                        );
+
+
+                    const barHeight =
+                        (
+                            value /
+                            maxValue
+                        ) *
+                        chartHeight;
+
+
+                    const y =
+                        padding.top +
+                        chartHeight -
+                        barHeight;
+
+
+                    ctx.fillStyle =
+                        "#5b6cff";
+
+
+                    ctx.beginPath();
+
+
+                    ctx.roundRect(
+                        x,
+                        y,
+                        barWidth,
+                        barHeight,
+                        8
+                    );
+
+
+                    ctx.fill();
+
+
+                    /*
+                    VALUE
+                    */
+
+                    ctx.fillStyle =
+                        "#3e4859";
+
+
+                    ctx.font =
+                        "bold 12px system-ui";
+
+
+                    ctx.textAlign =
+                        "center";
+
+
+                    ctx.fillText(
+                        value,
+                        x +
+                        barWidth / 2,
+                        y - 8
+                    );
+
+
+                    /*
+                    LABEL
+                    */
+
+                    ctx.fillStyle =
+                        "#6b7586";
+
+
+                    ctx.font =
+                        "10px system-ui";
+
+
+                    ctx.fillText(
+                        labels[index],
+                        x +
+                        barWidth / 2,
+                        height - 22
+                    );
+
+                }
+            );
+
+        }
+
+
+        /*
+        ==========================================
+        SMART INSIGHT
+        ==========================================
+        */
+
+        function generateInsight(data) {
+
+            const title =
+                document.getElementById(
+                    "moodInsightTitle"
+                );
+
+
+            const text =
+                document.getElementById(
+                    "moodInsightText"
+                );
+
+
+            if (
+                !data.length
+            ) {
+
+                return;
+
+            }
+
+
+            const average =
+                data.reduce(
+                    function (
+                        sum,
+                        item
+                    ) {
+
+                        return sum +
+                            Number(
+                                item.value
+                            );
+
+                    },
+                    0
+                ) / data.length;
+
+
+            const first =
+                Number(
+                    data[0].value
+                );
+
+
+            const latest =
+                Number(
+                    data[data.length - 1].value
+                );
+
+
+            const change =
+                latest - first;
+
+
+            if (
+                change > 0.5
+            ) {
+
+                title.textContent =
+                    "Your mood is improving";
+
+
+                text.textContent =
+                    "Your latest check-in is higher than your earlier entries. Keep noticing the activities and routines that help you feel better.";
+
+            }
+
+            else if (
+                change < -0.5
+            ) {
+
+                title.textContent =
+                    "Your mood has been declining";
+
+
+                text.textContent =
+                    "Your recent entries show a downward pattern. Consider taking a break, connecting with someone you trust, and seeking professional support if this continues.";
+
+            }
+
+            else if (
+                average >= 0.75
+            ) {
+
+                title.textContent =
+                    "Your overall mood looks positive";
+
+
+                text.textContent =
+                    "Most of your recent check-ins are positive. Keep tracking the habits and activities that support your wellbeing.";
+
+            }
+
+            else {
+
+                title.textContent =
+                    "Your mood looks relatively stable";
+
+
+                text.textContent =
+                    "Your recent entries do not show a large change. Continue checking in so you can notice meaningful patterns.";
+
+            }
+
+        }
+
+
+        /*
+        DRAW EVERYTHING
+        */
+
+        drawMoodTrend(
+            trendCanvas,
+            moodData
+        );
+
+
+        drawDistribution(
+            distributionCanvas,
+            distribution
+        );
+
+
+        generateInsight(
+            moodData
+        );
+
+
+        /*
+        RESPONSIVE GRAPH
+        */
+
+        window.addEventListener(
+            "resize",
+            function () {
+
+                drawMoodTrend(
+                    trendCanvas,
+                    moodData
+                );
+
+
+                drawDistribution(
+                    distributionCanvas,
+                    distribution
+                );
+
+            }
+        );
+
+    }
+
+);
+
+</script>
+
+{% endif %}
+
+{% endblock %}

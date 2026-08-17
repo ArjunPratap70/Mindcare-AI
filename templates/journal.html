@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Journal — MindCare AI{% endblock %}
+{% block content %}
+<section class="page narrow">
+  <p class="eyebrow">Private journal</p>
+  <h1>Write it out.</h1>
+
+  <form method="post" class="card">
+    {% csrf_token %}
+    <input name="title" maxlength="150" placeholder="Entry title (optional)">
+    <textarea name="content" rows="12" required placeholder="What is on your mind today?"></textarea>
+    <button class="btn" type="submit">Save journal entry</button>
+  </form>
+
+  <h2>Recent entries</h2>
+  {% for entry in entries %}
+  <article class="card journal-entry">
+    <small>{{ entry.created_at|date:"d M Y, H:i" }}</small>
+    <h3>{{ entry.title|default:"Untitled entry" }}</h3>
+    <p>{{ entry.content|linebreaksbr }}</p>
+  </article>
+  {% empty %}
+  <p class="muted">Your journal is empty.</p>
+  {% endfor %}
+</section>
+{% endblock %}

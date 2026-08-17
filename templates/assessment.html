@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Assessment — MindCare AI{% endblock %}
+{% block content %}
+<section class="page narrow">
+  <p class="eyebrow">10-question check-in</p>
+  <h1>How have you been feeling?</h1>
+  <p class="muted">Choose the option that best matches your recent experience.</p>
+
+  <form method="post" class="assessment">
+    {% csrf_token %}
+    {% for i,q in questions %}
+    <div class="question">
+      <div class="question-number">{{ i|add:1 }}</div>
+      <div>
+        <h3>{{ q }}</h3>
+        <label><input required type="radio" name="q{{ i }}" value="0"> Not at all</label>
+        <label><input type="radio" name="q{{ i }}" value="1"> Sometimes</label>
+        <label><input type="radio" name="q{{ i }}" value="2"> Often</label>
+        <label><input type="radio" name="q{{ i }}" value="3"> Nearly every day</label>
+      </div>
+    </div>
+    {% endfor %}
+    <button class="btn" type="submit">Calculate my result →</button>
+  </form>
+</section>
+{% endblock %}

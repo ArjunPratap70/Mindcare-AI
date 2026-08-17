@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Mood Tracker — MindCare AI{% endblock %}
+{% block content %}
+<section class="page narrow">
+  <p class="eyebrow">Mood tracker</p>
+  <h1>How are you feeling today?</h1>
+
+  <form method="post" class="card">
+    {% csrf_token %}
+    <div class="moods">
+      <button name="value" value="2">😊 Great</button>
+      <button name="value" value="1">🙂 Good</button>
+      <button name="value" value="0">😐 Okay</button>
+      <button name="value" value="-1">😟 Low</button>
+      <button name="value" value="-2">😔 Very low</button>
+    </div>
+    <input name="note" maxlength="300" placeholder="Optional note — what influenced your mood?">
+  </form>
+
+  <h2>Recent entries</h2>
+  <div class="list">
+  {% for entry in entries %}
+    <div><strong>{{ entry.get_value_display }}</strong><span>{{ entry.created_at|date:"d M Y, H:i" }}</span><small>{{ entry.note }}</small></div>
+  {% empty %}
+    <p class="muted">No entries yet.</p>
+  {% endfor %}
+  </div>
+</section>
+{% endblock %}

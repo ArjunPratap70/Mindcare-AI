@@ -1,0 +1,37 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}MindCare AI{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/">MindCare <span>AI</span></a>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/assessment/">Assessment</a>
+    <a href="/dashboard/">Dashboard</a>
+    <a href="/mood/">Mood</a>
+    <a href="/journal/">Journal</a>
+    <a href="/resources/">Resources</a>
+  </nav>
+</header>
+
+{% if messages %}
+<div class="messages">
+  {% for message in messages %}<div class="message">{{ message }}</div>{% endfor %}
+</div>
+{% endif %}
+
+<main>{% block content %}{% endblock %}</main>
+
+<footer>
+  <strong>MindCare AI</strong>
+  <p>Wellness support and self-reflection — not a medical diagnosis.</p>
+</footer>
+<script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>

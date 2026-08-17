@@ -1,0 +1,9 @@
+1. Open this folder in VS Code.
+2. Open Command Prompt/Terminal in this folder.
+3. Run: python -m venv venv
+4. Run: venv\Scripts\activate
+5. Run: pip install -r requirements.txt
+6. Run: python manage.py migrate
+7. Run: python manage.py runserver
+8. Open http://127.0.0.1:8000/
+9. For Flask AI API, open another terminal and run: python flask_api.py

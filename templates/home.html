@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}MindCare AI — Mental Wellness{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">AI-powered wellness companion</p>
+    <h1>Understand your mental wellness. <span>One step at a time.</span></h1>
+    <p class="lead">A student-friendly space for self-assessment, mood tracking, journaling and practical wellness guidance.</p>
+    <a class="btn" href="/assessment/">Start wellness assessment →</a>
+  </div>
+  <div class="hero-card card">
+    <div class="orb">✦</div>
+    <h2>Your wellbeing matters.</h2>
+    <p>Check in with yourself and build healthier habits with simple insights.</p>
+  </div>
+</section>
+
+<section class="grid three">
+  <article class="card"><div class="icon">🧠</div><h3>Wellness Assessment</h3><p>Answer a short questionnaire and receive a wellness-oriented result.</p></article>
+  <article class="card"><div class="icon">📈</div><h3>Mood Tracking</h3><p>Record your mood and build a history that can be analyzed for trends.</p></article>
+  <article class="card"><div class="icon">💬</div><h3>AI Companion API</h3><p>A separate Flask service provides supportive chat and mood-trend prediction.</p></article>
+</section>
+
+<section class="cta">
+  <h2>Start with a simple check-in.</h2>
+  <p>You do not need to solve everything today.</p>
+  <a class="btn" href="/assessment/">Take assessment</a>
+</section>
+{% endblock %}

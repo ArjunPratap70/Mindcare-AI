@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Profile — MindCare AI{% endblock %}
+{% block content %}
+<section class="page narrow">
+  <p class="eyebrow">Profile</p>
+  <h1>Your MindCare space.</h1>
+  <div class="card">
+    <label>Name</label>
+    <input id="profileName" placeholder="Your name">
+    <label>College / organization</label>
+    <input id="profileCollege" placeholder="College or organization">
+    <button class="btn" onclick="saveProfile()">Save profile</button>
+    <p id="profileStatus" class="muted"></p>
+  </div>
+</section>
+{% endblock %}

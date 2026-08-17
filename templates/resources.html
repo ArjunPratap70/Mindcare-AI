@@ -1,0 +1,849 @@
+{% extends "base.html" %}
+
+{% block title %}Resources — MindCare AI{% endblock %}
+
+{% block content %}
+
+<section class="page">
+
+    <!-- HEADER -->
+
+    <div class="resources-header">
+
+        <p class="eyebrow">
+            Wellness Library
+        </p>
+
+        <h1>
+            Resources for your wellbeing.
+        </h1>
+
+        <p class="lead">
+            Explore simple exercises, educational videos, guides and
+            practical techniques that you can use in your daily life.
+        </p>
+
+    </div>
+
+
+    <!-- FEATURED RESOURCE -->
+
+    <section class="featured-resource card">
+
+        <div class="featured-icon">
+            🧠
+        </div>
+
+        <div>
+
+            <p class="eyebrow">
+                Featured Resource
+            </p>
+
+            <h2>
+                WHO — Doing What Matters in Times of Stress
+            </h2>
+
+            <p>
+                A practical illustrated guide with techniques for managing
+                stress, difficult thoughts and overwhelming situations.
+            </p>
+
+            <a
+                class="btn"
+                href="https://www.who.int/publications/i/item/9789240003927"
+                target="_blank"
+                rel="noopener noreferrer">
+
+                Read the WHO Guide →
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- VIDEO SECTION -->
+
+    <section class="resource-section">
+
+        <div class="section-heading">
+
+            <p class="eyebrow">
+                Learn & Watch
+            </p>
+
+            <h2>
+                Helpful Videos
+            </h2>
+
+            <p class="muted">
+                Short educational resources that can help you understand
+                stress and learn practical coping techniques.
+            </p>
+
+        </div>
+
+
+        <div class="resource-grid">
+
+            <!-- VIDEO 1 -->
+
+            <article class="resource-card video-card">
+
+                <div class="video-thumbnail stress-video">
+
+                    <div class="play-button">
+                        ▶
+                    </div>
+
+                    <span>
+                        Stress Management
+                    </span>
+
+                </div>
+
+                <div class="resource-content">
+
+                    <span class="resource-tag">
+                        VIDEO
+                    </span>
+
+                    <h3>
+                        Managing Stress Better
+                    </h3>
+
+                    <p>
+                        Learn practical techniques for dealing with
+                        stressful situations and difficult thoughts.
+                    </p>
+
+                    <a
+                        href="https://www.who.int/southeastasia/news/feature-stories/mental-well-being-resources-for-the-public/how-to-manage-stress-better--introduction-part-2"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                        Watch resources →
+
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- VIDEO 2 -->
+
+            <article class="resource-card video-card">
+
+                <div class="video-thumbnail breathing-video">
+
+                    <div class="play-button">
+                        ▶
+                    </div>
+
+                    <span>
+                        Mindfulness
+                    </span>
+
+                </div>
+
+                <div class="resource-content">
+
+                    <span class="resource-tag">
+                        GUIDED VIDEO
+                    </span>
+
+                    <h3>
+                        Guided Awareness of Breath
+                    </h3>
+
+                    <p>
+                        A simple guided awareness exercise focused on
+                        breathing and relaxation.
+                    </p>
+
+                    <a
+                        href="https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/how-to-meditate-for-beginners/"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                        Watch exercise →
+
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- VIDEO 3 -->
+
+            <article class="resource-card video-card">
+
+                <div class="video-thumbnail grounding-video">
+
+                    <div class="play-button">
+                        ▶
+                    </div>
+
+                    <span>
+                        Grounding
+                    </span>
+
+                </div>
+
+                <div class="resource-content">
+
+                    <span class="resource-tag">
+                        WHO RESOURCE
+                    </span>
+
+                    <h3>
+                        Grounding Techniques
+                    </h3>
+
+                    <p>
+                        Learn techniques that can help you reconnect with
+                        the present moment during stressful situations.
+                    </p>
+
+                    <a
+                        href="https://www.who.int/southeastasia/news/feature-stories/mental-well-being-resources-for-the-public/how-to-manage-stress-better--introduction-part-2"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                        Explore exercises →
+
+                    </a>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- INTERACTIVE EXERCISES -->
+
+    <section class="resource-section">
+
+        <div class="section-heading">
+
+            <p class="eyebrow">
+                Interactive Tools
+            </p>
+
+            <h2>
+                Try an Exercise
+            </h2>
+
+        </div>
+
+
+        <div class="exercise-grid">
+
+
+            <!-- BREATHING -->
+
+            <article class="exercise-card card">
+
+                <div class="exercise-icon">
+                    🌬️
+                </div>
+
+                <h3>
+                    60-Second Breathing
+                </h3>
+
+                <p>
+                    Slow your breathing and focus on the present moment.
+                </p>
+
+                <div
+                    id="breathingCircle"
+                    class="breathing-circle">
+
+                    <span id="breathingText">
+                        Ready
+                    </span>
+
+                </div>
+
+                <button
+                    id="breathingButton"
+                    class="btn"
+                    onclick="startBreathing()">
+
+                    Start Exercise
+
+                </button>
+
+            </article>
+
+
+            <!-- GROUNDING -->
+
+            <article class="exercise-card card">
+
+                <div class="exercise-icon">
+                    🌱
+                </div>
+
+                <h3>
+                    5-4-3-2-1 Grounding
+                </h3>
+
+                <p>
+                    Identify things around you to bring your attention
+                    back to the present.
+                </p>
+
+                <ol class="grounding-list">
+
+                    <li>
+                        <strong>5</strong>
+                        things you can see
+                    </li>
+
+                    <li>
+                        <strong>4</strong>
+                        things you can touch
+                    </li>
+
+                    <li>
+                        <strong>3</strong>
+                        things you can hear
+                    </li>
+
+                    <li>
+                        <strong>2</strong>
+                        things you can smell
+                    </li>
+
+                    <li>
+                        <strong>1</strong>
+                        thing you can taste
+                    </li>
+
+                </ol>
+
+                <button
+                    class="btn secondary"
+                    onclick="startGrounding()">
+
+                    Start Grounding
+
+                </button>
+
+            </article>
+
+
+            <!-- MINDFULNESS -->
+
+            <article class="exercise-card card">
+
+                <div class="exercise-icon">
+                    🧘
+                </div>
+
+                <h3>
+                    One-Minute Mindfulness
+                </h3>
+
+                <p>
+                    Pause for one minute and focus your attention on
+                    your breathing.
+                </p>
+
+                <div class="mindfulness-steps">
+
+                    <div>
+                        <span>1</span>
+                        Sit comfortably.
+                    </div>
+
+                    <div>
+                        <span>2</span>
+                        Relax your shoulders.
+                    </div>
+
+                    <div>
+                        <span>3</span>
+                        Notice your breathing.
+                    </div>
+
+                    <div>
+                        <span>4</span>
+                        Gently return your attention when distracted.
+                    </div>
+
+                </div>
+
+                <button
+                    class="btn secondary"
+                    onclick="startMindfulness()">
+
+                    Begin
+
+                </button>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- GUIDES -->
+
+    <section class="resource-section">
+
+        <div class="section-heading">
+
+            <p class="eyebrow">
+                Guides & Reading
+            </p>
+
+            <h2>
+                Learn More
+            </h2>
+
+        </div>
+
+
+        <div class="resource-grid">
+
+
+            <article class="resource-card card">
+
+                <div class="resource-icon">
+                    📖
+                </div>
+
+                <div class="resource-content">
+
+                    <span class="resource-tag">
+                        WHO
+                    </span>
+
+                    <h3>
+                        Stress Management Guide
+                    </h3>
+
+                    <p>
+                        Practical techniques for coping with stress and
+                        difficult situations.
+                    </p>
+
+                    <a
+                        href="https://www.who.int/publications/i/item/9789240003927"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                        Open Guide →
+
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <article class="resource-card card">
+
+                <div class="resource-icon">
+                    🌬️
+                </div>
+
+                <div class="resource-content">
+
+                    <span class="resource-tag">
+                        NHS
+                    </span>
+
+                    <h3>
+                        Breathing Exercises
+                    </h3>
+
+                    <p>
+                        Learn a calming breathing technique that can be
+                        practiced for a few minutes.
+                    </p>
+
+                    <a
+                        href="https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/breathing-exercises-for-stress/"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                        Learn Breathing →
+
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <article class="resource-card card">
+
+                <div class="resource-icon">
+                    🧘
+                </div>
+
+                <div class="resource-content">
+
+                    <span class="resource-tag">
+                        NHS
+                    </span>
+
+                    <h3>
+                        Meditation for Beginners
+                    </h3>
+
+                    <p>
+                        Learn simple mindfulness and meditation techniques
+                        for beginners.
+                    </p>
+
+                    <a
+                        href="https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/how-to-meditate-for-beginners/"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                        Learn Meditation →
+
+                    </a>
+
+                </div>
+
+            </article>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- DAILY TIPS -->
+
+    <section class="daily-tip card">
+
+        <div class="tip-icon">
+            💡
+        </div>
+
+        <div>
+
+            <p class="eyebrow">
+                Daily Wellness Tip
+            </p>
+
+            <h2 id="dailyTip">
+                Take a short break and breathe slowly.
+            </h2>
+
+            <p class="muted">
+                Small consistent actions can make your day easier.
+            </p>
+
+        </div>
+
+        <button
+            class="btn secondary"
+            onclick="newTip()">
+
+            New Tip
+
+        </button>
+
+    </section>
+
+
+    <!-- IMPORTANT -->
+
+    <section class="support-box">
+
+        <div class="support-icon">
+            ❤️
+        </div>
+
+        <div>
+
+            <h2>
+                When should you seek professional support?
+            </h2>
+
+            <p>
+                If stress, anxiety, low mood or other difficulties are
+                persistent, getting worse, or interfering with daily life,
+                consider talking with a qualified mental-health professional
+                or someone you trust.
+            </p>
+
+            <p>
+                If you feel that you may be in immediate danger, contact
+                your local emergency or crisis service.
+            </p>
+
+        </div>
+
+    </section>
+
+</section>
+
+
+<script>
+
+/* =========================================
+   BREATHING EXERCISE
+========================================= */
+
+let breathingRunning = false;
+
+function startBreathing() {
+
+    if (breathingRunning) {
+        return;
+    }
+
+    breathingRunning = true;
+
+    const circle =
+        document.getElementById(
+            "breathingCircle"
+        );
+
+    const text =
+        document.getElementById(
+            "breathingText"
+        );
+
+    const button =
+        document.getElementById(
+            "breathingButton"
+        );
+
+
+    button.disabled = true;
+
+    button.textContent =
+        "Exercise Running...";
+
+
+    let seconds = 60;
+
+    let phase = 0;
+
+
+    function updateBreathing() {
+
+        if (seconds <= 0) {
+
+            text.textContent =
+                "Done ✓";
+
+            circle.classList.remove(
+                "breathing-in"
+            );
+
+            circle.classList.remove(
+                "breathing-out"
+            );
+
+            button.disabled = false;
+
+            button.textContent =
+                "Start Again";
+
+            breathingRunning = false;
+
+            return;
+
+        }
+
+
+        /*
+        4 seconds inhale
+        4 seconds exhale
+        */
+
+        phase =
+            Math.floor(
+                (60 - seconds) / 4
+            ) % 2;
+
+
+        if (phase === 0) {
+
+            text.textContent =
+                "Breathe In";
+
+            circle.classList.add(
+                "breathing-in"
+            );
+
+            circle.classList.remove(
+                "breathing-out"
+            );
+
+        }
+
+        else {
+
+            text.textContent =
+                "Breathe Out";
+
+            circle.classList.add(
+                "breathing-out"
+            );
+
+            circle.classList.remove(
+                "breathing-in"
+            );
+
+        }
+
+
+        seconds--;
+
+        setTimeout(
+            updateBreathing,
+            1000
+        );
+
+    }
+
+
+    updateBreathing();
+
+}
+
+
+/* =========================================
+   GROUNDING
+========================================= */
+
+function startGrounding() {
+
+    alert(
+        "Look around you and identify:\n\n" +
+
+        "5 things you can SEE\n" +
+
+        "4 things you can TOUCH\n" +
+
+        "3 things you can HEAR\n" +
+
+        "2 things you can SMELL\n" +
+
+        "1 thing you can TASTE\n\n" +
+
+        "Take your time and focus on each one."
+    );
+
+}
+
+
+/* =========================================
+   MINDFULNESS
+========================================= */
+
+function startMindfulness() {
+
+    let seconds = 60;
+
+    const button =
+        event.target;
+
+    button.disabled = true;
+
+    button.textContent =
+        "60 seconds...";
+
+
+    const timer =
+        setInterval(
+            function () {
+
+                seconds--;
+
+                button.textContent =
+                    seconds +
+                    " seconds...";
+
+
+                if (
+                    seconds <= 0
+                ) {
+
+                    clearInterval(
+                        timer
+                    );
+
+                    button.disabled =
+                        false;
+
+                    button.textContent =
+                        "Complete ✓";
+
+                }
+
+            },
+            1000
+        );
+
+}
+
+
+/* =========================================
+   DAILY WELLNESS TIPS
+========================================= */
+
+const wellnessTips = [
+
+    "Take a short break and breathe slowly.",
+
+    "Drink some water and check how your body feels.",
+
+    "Write down one thing that went well today.",
+
+    "Spend a few minutes away from your phone.",
+
+    "Talk to someone you trust if something is bothering you.",
+
+    "Take a short walk and get some fresh air.",
+
+    "Try to keep a consistent sleep schedule.",
+
+    "Focus on one small task instead of everything at once.",
+
+    "Notice five things around you and reconnect with the present.",
+
+    "Give yourself permission to take a break."
+
+];
+
+
+function newTip() {
+
+    const randomIndex =
+        Math.floor(
+            Math.random() *
+            wellnessTips.length
+        );
+
+
+    document.getElementById(
+        "dailyTip"
+    ).textContent =
+        wellnessTips[randomIndex];
+
+}
+
+</script>
+
+{% endblock %}
